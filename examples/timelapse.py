@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 import time
 
-from mipc_camera_client import MipcCameraClient
+from mipc_camera_client_local import MipcCameraClient
 
 camera_ip = os.environ["CAMERA_HOST"]
 camera_user = os.environ["CAMERA_USER"]

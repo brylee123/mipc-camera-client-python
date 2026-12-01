@@ -2,22 +2,24 @@
 
 A Python client that talks directly to a MIPC-compatible camera or gateway at an address you provide. No Windows application, vendor JavaScript, native plugin, cloud account discovery, telemetry, or background service is included.
 
-This fork expands [Pan Maruda's original MIPC camera client](https://github.com/pan-maruda/mipc-camera-client-python). The current version is **0.2.0.dev0**, not a published PyPI release. The Windows client supplies protocol evidence; see [hardware validation](docs/HARDWARE.md) for tested camera support.
+This fork expands [Pan Maruda's original MIPC camera client](https://github.com/pan-maruda/mipc-camera-client-python). This independently maintained distribution is **mipc-camera-client-local**, version **0.2.0**. It retains the original BSD license and attribution. The Windows client supplies protocol evidence; see [hardware validation](docs/HARDWARE.md) for tested camera support.
 
-## Install from GitHub
+## Install
 
 Python 3.10 or newer:
 
 ```shell
-python -m pip install "mipc-camera-client @ git+https://github.com/brylee123/mipc-camera-client-python.git@main"
+python -m pip install mipc-camera-client-local==0.2.0
 ```
+
+The PyPI name and import namespace are distinct from the original `mipc-camera-client` / `mipc_camera_client`. Both distributions can be installed together.
 
 ## Basic use
 
 ```python
 import os
 from pathlib import Path
-from mipc_camera_client import MipcCameraClient
+from mipc_camera_client_local import MipcCameraClient
 
 with MipcCameraClient("192.168.1.50:80", timeout=10) as camera:
     camera.login(os.environ["CAMERA_USER"], os.environ["CAMERA_PASSWORD"])
@@ -102,7 +104,7 @@ Probing is opt-in and issues only the selected reads. A rejected read can mean m
 ```python
 with camera.event_queue() as events:
     for item in events.poll(timeout=5):
-        from mipc_camera_client.events import MotionEvent
+        from mipc_camera_client_local.events import MotionEvent
         event = MotionEvent.from_message(item)
         if event is not None:
             print(event)  # Does not print the device serial.
@@ -114,7 +116,7 @@ The camera must have its motion alarm armed. Reading/subscribing does not change
 
 ## Advanced endpoints
 
-The data-only [protocol inventory](docs/PROTOCOL.md) records **89 observed RPCs: 80 device/queue operations, 5 authentication operations, and 4 account operations**. It includes bundle hashes, call-site offsets, observed field names, and request shapes in `mipc_camera_client/endpoints.json`. No vendor bundle or cached camera/account payload is shipped.
+The data-only [protocol inventory](docs/PROTOCOL.md) records **89 observed RPCs: 80 device/queue operations, 5 authentication operations, and 4 account operations**. It includes bundle hashes, call-site offsets, observed field names, and request shapes in `mipc_camera_client_local/endpoints.json`. No vendor bundle or cached camera/account payload is shipped.
 
 ```python
 # Structured Python input; session IDs and MIPC's HTTP encoding are added.
@@ -132,14 +134,14 @@ Stream, playback and `get_talk_url()` methods negotiate URLs. The optional `send
 Set `CAMERA_HOST`, `CAMERA_USER` and `CAMERA_PASSWORD` in your environment, then:
 
 ```shell
-mipc_camera_client info
-mipc_camera_client read imaging
-mipc_camera_client probe
-mipc_camera_client snapshot image.jpg
-mipc_camera_client stream
-mipc_camera_client ptz --x 5 --y 0
-mipc_camera_client endpoints ccm_osd_set
-mipc_camera_client rpc ccm_msg_get --data-file request.json
+mipc-camera-client-local info
+mipc-camera-client-local read imaging
+mipc-camera-client-local probe
+mipc-camera-client-local snapshot image.jpg
+mipc-camera-client-local stream
+mipc-camera-client-local ptz --x 5 --y 0
+mipc-camera-client-local endpoints ccm_osd_set
+mipc-camera-client-local rpc ccm_msg_get --data-file request.json
 ```
 
 `endpoints` works offline without credentials. RPC input is a JSON file or standard input (`--data-file -`). It uses structured fields, not flattened `d...` names. RPC commands can write settings and execute immediately. Output documents can contain device identifiers or tokens; treat saved output accordingly.
@@ -150,8 +152,8 @@ mipc_camera_client rpc ccm_msg_get --data-file request.json
 python -m pip install poetry
 poetry install --with dev
 poetry run pytest
-poetry run ruff check mipc_camera_client tests tools
-poetry run ruff format --check mipc_camera_client tests tools
+poetry run ruff check mipc_camera_client_local tests tools
+poetry run ruff format --check mipc_camera_client_local tests tools
 poetry build
 ```
 
@@ -206,7 +208,7 @@ The updated library has not been published to PyPI. Install the review branch
 with its optional codec dependency:
 
 ```shell
-python -m pip install "mipc-camera-client[audio] @ git+https://github.com/brylee123/mipc-camera-client-python.git@feature/android-audio"
+python -m pip install "mipc-camera-client-local[audio]==0.2.0"
 ```
 
 After login:

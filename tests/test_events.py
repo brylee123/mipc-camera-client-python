@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from mipc_camera_client import MipcCameraClient, MipcError, MipcProtocolError
+from mipc_camera_client_local import MipcCameraClient, MipcError, MipcProtocolError
 
 
 @pytest.fixture
@@ -118,7 +118,7 @@ def test_queue_does_not_start_without_login(client):
     ],
 )
 def test_motion_parser_rejects_other_or_malformed_events(patch):
-    from mipc_camera_client.events import MotionEvent
+    from mipc_camera_client_local.events import MotionEvent
 
     item = {
         "type": "alert",
@@ -132,7 +132,7 @@ def test_motion_parser_rejects_other_or_malformed_events(patch):
 
 
 def test_motion_parser_uses_verified_pulse_schema_without_executing_content():
-    from mipc_camera_client.events import MotionEvent
+    from mipc_camera_client_local.events import MotionEvent
 
     item = {
         "type": "alert",

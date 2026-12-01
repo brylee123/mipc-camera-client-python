@@ -9,8 +9,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from mipc_camera_client import MipcCameraClient, MipcTransportError
-from mipc_camera_client.audio import AudioSendResult
+from mipc_camera_client_local import MipcCameraClient, MipcTransportError
+from mipc_camera_client_local.audio import AudioSendResult
 
 
 @pytest.fixture
@@ -83,7 +83,7 @@ def test_real_aac_packets_decode_as_mono_16khz_without_network(camera, monkeypat
 
     monkeypatch.setattr(av, "open", local_output)
     sleep = Mock()
-    monkeypatch.setattr("mipc_camera_client.audio.time.sleep", sleep)
+    monkeypatch.setattr("mipc_camera_client_local.audio.time.sleep", sleep)
     pcm = b"".join(
         struct.pack("<h", int(1000 * math.sin(2 * math.pi * 1000 * n / 16000)))
         for n in range(16003)
@@ -139,7 +139,7 @@ def test_cancellation_closes_the_real_encoder_early(camera, monkeypatch):
             stop.set()
 
     monkeypatch.setattr(av, "open", lambda *args, **kwargs: Output())
-    monkeypatch.setattr("mipc_camera_client.audio.time.sleep", lambda *_: None)
+    monkeypatch.setattr("mipc_camera_client_local.audio.time.sleep", lambda *_: None)
     result = camera.send_audio(bytes(32000), stop_event=stop)
     assert result.cancelled and 0 < result.samples_sent < 16000
     assert closed == [True]
@@ -151,7 +151,7 @@ def test_upload_over_thirty_seconds_has_no_duration_cap(camera, monkeypatch):
     monkeypatch.setattr(
         av, "open", lambda *args, **kwargs: original(BytesIO(), mode="w", format="flv")
     )
-    monkeypatch.setattr("mipc_camera_client.audio.time.sleep", lambda *_: None)
+    monkeypatch.setattr("mipc_camera_client_local.audio.time.sleep", lambda *_: None)
     result = camera.send_audio(bytes(31 * 32000))
     assert result.duration == 31 and not result.cancelled
 
@@ -185,6 +185,6 @@ def test_streaming_producer_is_closed_on_stop(camera, monkeypatch):
             stop.set()
 
     monkeypatch.setattr(av, "open", lambda *args, **kwargs: Output())
-    monkeypatch.setattr("mipc_camera_client.audio.time.sleep", lambda *_: None)
+    monkeypatch.setattr("mipc_camera_client_local.audio.time.sleep", lambda *_: None)
     result = camera.send_audio(source(), stop_event=stop)
     assert result.cancelled and closed == [True]

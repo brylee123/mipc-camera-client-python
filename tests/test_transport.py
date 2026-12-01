@@ -9,14 +9,14 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 import requests
 
-from mipc_camera_client import (
+from mipc_camera_client_local import (
     MipcAuthenticationError,
     MipcCameraClient,
     MipcProtocolError,
     MipcTransportError,
     MipcUnsupportedError,
 )
-from mipc_camera_client.crypto_helpers import (
+from mipc_camera_client_local.crypto_helpers import (
     des_encrypt_password_hash,
     dh_gen_public,
     dh_shared_secret,

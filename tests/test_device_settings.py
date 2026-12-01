@@ -4,8 +4,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from mipc_camera_client import MipcCameraClient, MipcProtocolError
-from mipc_camera_client.device_settings import network_interfaces, recording_mode
+from mipc_camera_client_local import MipcCameraClient, MipcProtocolError
+from mipc_camera_client_local.device_settings import network_interfaces, recording_mode
 
 
 @pytest.fixture

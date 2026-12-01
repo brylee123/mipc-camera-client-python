@@ -2,8 +2,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from mipc_camera_client import MipcCameraClient
-from mipc_camera_client.profiles import StreamProfile, stream_profiles
+from mipc_camera_client_local import MipcCameraClient
+from mipc_camera_client_local.profiles import StreamProfile, stream_profiles
 
 
 def test_discovery_uses_device_advertisements_without_guessed_profiles():
@@ -112,7 +112,7 @@ def test_failed_probe_leaves_dimensions_unknown(result):
 
 
 def test_probe_auth_failure_is_not_hidden_as_an_unknown_resolution():
-    from mipc_camera_client import MipcAuthenticationError
+    from mipc_camera_client_local import MipcAuthenticationError
 
     c = MipcCameraClient("192.0.2.10")
     c.get_stream_profiles = Mock(return_value=[StreamProfile("p0", "HD1080p")])

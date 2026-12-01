@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from mipc_camera_client import MipcCameraClient
+from mipc_camera_client_local import MipcCameraClient
 
 
 def print_info(c: MipcCameraClient) -> None:
@@ -57,7 +57,7 @@ def print_endpoints(c=None, method: str | None = None) -> None:
             print(f"{name} ({entry['scope']})")
 
 
-LOGGER = logging.getLogger("mipc_camera_client")
+LOGGER = logging.getLogger("mipc_camera_client_local")
 
 
 def print_stream_url(c: MipcCameraClient) -> None:

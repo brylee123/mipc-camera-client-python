@@ -1,4 +1,4 @@
-from mipc_camera_client.crypto_helpers import des_encrypt_password_hash
+from mipc_camera_client_local.crypto_helpers import des_encrypt_password_hash
 
 
 def test_des_encrypt():

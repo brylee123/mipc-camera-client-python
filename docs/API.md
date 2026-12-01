@@ -62,7 +62,7 @@ Create a local queue and subscribe, without starting a listener thread.
 
 Explicit operation; see the protocol inventory for request fields.
 
-### `get_alert_config(self) -> mipc_camera_client.settings.AlertConfig`
+### `get_alert_config(self) -> mipc_camera_client_local.settings.AlertConfig`
 
 Explicit operation; see the protocol inventory for request fields.
 
@@ -82,7 +82,7 @@ The wire protocol misspells cruise as curise.
 
 Explicit operation; see the protocol inventory for request fields.
 
-### `get_device_info(self, select: str | None = None) -> mipc_camera_client.settings.DeviceInfo`
+### `get_device_info(self, select: str | None = None) -> mipc_camera_client_local.settings.DeviceInfo`
 
 Explicit operation; see the protocol inventory for request fields.
 
@@ -94,7 +94,7 @@ gets the camera serial number (cached for the client lifetime)
 
 List devices known to this configured gateway; never discovers a cloud server.
 
-### `get_disks(self) -> list[mipc_camera_client.settings.DiskStatus]`
+### `get_disks(self) -> list[mipc_camera_client_local.settings.DiskStatus]`
 
 Explicit operation; see the protocol inventory for request fields.
 
@@ -110,7 +110,7 @@ Explicit operation; see the protocol inventory for request fields.
 
 gets a JPEG snapshot of what the camera sees now
 
-### `get_imaging(self, token: str = 'vs0') -> mipc_camera_client.settings.ImagingConfig`
+### `get_imaging(self, token: str = 'vs0') -> mipc_camera_client_local.settings.ImagingConfig`
 
 Explicit operation; see the protocol inventory for request fields.
 
@@ -134,11 +134,11 @@ Explicit operation; see the protocol inventory for request fields.
 
 Explicit operation; see the protocol inventory for request fields.
 
-### `get_microphones(self) -> list[mipc_camera_client.settings.AudioConfig]`
+### `get_microphones(self) -> list[mipc_camera_client_local.settings.AudioConfig]`
 
 Explicit operation; see the protocol inventory for request fields.
 
-### `get_misc(self) -> mipc_camera_client.settings.MiscConfig`
+### `get_misc(self) -> mipc_camera_client_local.settings.MiscConfig`
 
 Explicit operation; see the protocol inventory for request fields.
 
@@ -154,7 +154,7 @@ Read configuration; wireless scanning is opt-in via scan=True.
 
 Explicit operation; see the protocol inventory for request fields.
 
-### `get_osd(self) -> mipc_camera_client.settings.OsdConfig`
+### `get_osd(self) -> mipc_camera_client_local.settings.OsdConfig`
 
 Explicit operation; see the protocol inventory for request fields.
 
@@ -178,7 +178,7 @@ Explicit operation; see the protocol inventory for request fields.
 
 Explicit operation; see the protocol inventory for request fields.
 
-### `get_speaker(self, token: str = 'ao0') -> mipc_camera_client.settings.AudioConfig`
+### `get_speaker(self, token: str = 'ao0') -> mipc_camera_client_local.settings.AudioConfig`
 
 Explicit operation; see the protocol inventory for request fields.
 
@@ -353,7 +353,7 @@ Explicit operation; see the protocol inventory for request fields.
 
 Merge task fields while retaining schedules and retention settings.
 
-### `mipc_camera_client.events.MotionEvent.from_message(item) -> MotionEvent | None`
+### `mipc_camera_client_local.events.MotionEvent.from_message(item) -> MotionEvent | None`
 
 Normalize the locally observed `alert` / `motion_alert` pulse into an immutable
 `serial_number`, `message_id`, and Unix-seconds `timestamp`. Unknown event codes,

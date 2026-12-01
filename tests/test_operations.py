@@ -2,14 +2,14 @@ from unittest.mock import Mock, call
 
 import pytest
 
-from mipc_camera_client import (
+from mipc_camera_client_local import (
     MipcAuthenticationError,
     MipcCameraClient,
     MipcError,
     MipcProtocolError,
 )
-from mipc_camera_client.catalog import ENDPOINTS
-from mipc_camera_client.settings import flatten
+from mipc_camera_client_local.catalog import ENDPOINTS
+from mipc_camera_client_local.settings import flatten
 
 
 @pytest.fixture

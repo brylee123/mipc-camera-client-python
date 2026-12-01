@@ -411,5 +411,5 @@ audio = ["av"]
 
 [metadata]
 lock-version = "2.1"
-python-versions = "^3.10"
-content-hash = "00e8a35d728c8bf990ce5eedfaa123118b80bdcef4fbb789b00ba4f09e8e4f15"
+python-versions = ">=3.10,<4.0"
+content-hash = "397f262ecd902851424ea669e28beb7cdce3cdc9293b933a63d61170c34053fd"

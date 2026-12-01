@@ -1,11 +1,13 @@
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from mipc_camera_client import cli
+from mipc_camera_client_local import cli
 
 
 def test_offline_endpoint_catalog_needs_no_credentials(monkeypatch, capsys):
-    monkeypatch.setattr("sys.argv", ["mipc_camera_client", "endpoints", "ccm_osd_set"])
+    monkeypatch.setattr(
+        "sys.argv", ["mipc_camera_client_local", "endpoints", "ccm_osd_set"]
+    )
     monkeypatch.delenv("CAMERA_PASSWORD", raising=False)
     monkeypatch.setattr(
         cli, "MipcCameraClient", Mock(side_effect=AssertionError("must stay offline"))

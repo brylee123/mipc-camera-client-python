@@ -1,6 +1,6 @@
 import pytest
 
-from mipc_camera_client.crypto_helpers import _encode_magic, format_nid, str_2_b64
+from mipc_camera_client_local.crypto_helpers import _encode_magic, format_nid, str_2_b64
 
 b64_examples = [
     ("abcde", "YWJjZGU"),
